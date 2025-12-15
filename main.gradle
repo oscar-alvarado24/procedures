@@ -57,7 +57,7 @@ subprojects {
         excludedClasses = []
         excludedTestClasses = []
         pitestVersion = '1.17.1'
-        verbose = false
+        verbose = true
         outputFormats = ['XML', 'HTML']
         threads = 8
         exportLineCoverage = true

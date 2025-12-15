@@ -31,6 +31,9 @@ sonar {
         property "sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacocoMergedReport/jacocoMergedReport.xml"
         property "sonar.pitest.reportPaths", "build/reports/pitest/mutations.xml"
         property "sonar.externalIssuesReportPaths", "build/issues.json"
+        property "sonar.projectKey", "oscar-alvarado24_procedures"
+        property "sonar.organization", "oscar-alvarado24"
+        property "sonar.host.url", "https://sonarcloud.io"
     }
 }
 

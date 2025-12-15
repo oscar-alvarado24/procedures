@@ -1,0 +1,17 @@
+spring:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: false
+adapters:
+  r2dbc:
+    host: ${DB_HOST}       # Dirección del servidor de PostgreSQL
+    port: ${DB_PORT}            # Puerto de PostgreSQL (por defecto 5432)
+    database: ${DB_NAME}       # Nombre de la base de datos
+    schema: public        # Esquema de la base de datos (opcional, por defecto "public")
+    username: ${SPRING_DATASOURCE_USERNAME}     # Usuario de la base de datos
+    password: ${SPRING_DATASOURCE_PASSWORD}
+cors:
+  allowed-origins: "https://*.execute-api.us-east-1.amazonaws.com,https://*.amplifyapp.com"
+LOG_LEVEL: info

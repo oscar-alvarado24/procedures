@@ -27,11 +27,25 @@ public class ProcedureRepositoryAdapter extends ReactiveAdapterOperations<Proced
     }
 
     public Flux<Procedure> getProcedureByPatientForFront(int patientId) {
-        CompletableFuture<Flux<ProcedureEntity>> pastProcedure = CompletableFuture.supplyAsync(() -> repository.getProcedureByDateBefore(patientId, Timestamp.valueOf(LocalDateTime.now())).take(3L));
-        CompletableFuture<Flux<ProcedureEntity>> futureProcedure = CompletableFuture.supplyAsync(() -> repository.getProcedureByDateAfter(patientId, Timestamp.valueOf(LocalDateTime.now())).take(3L));
-        return Mono.zip(Mono.fromFuture(pastProcedure), Mono.fromFuture(futureProcedure))
-                .flatMapMany(tuple -> Flux.concat(tuple.getT1(), tuple.getT2()))
-                .map(this::toModel).switchIfEmpty(Flux.error(new PatientWithOutProceduresException()))
+        Timestamp now = Timestamp.valueOf(LocalDateTime.now());
+
+        Mono<List<ProcedureEntity>> pastProcedures = repository
+                .getProcedureByDateBefore(patientId, now)
+                .take(3L)
+                .collectList();
+
+        Mono<List<ProcedureEntity>> futureProcedures = repository
+                .getProcedureByDateAfter(patientId, now)
+                .take(3L)
+                .collectList();
+
+        return Mono.zip(pastProcedures, futureProcedures)
+                .flatMapMany(tuple -> Flux.concat(
+                        Flux.fromIterable(tuple.getT1()),
+                        Flux.fromIterable(tuple.getT2())
+                ))
+                .map(this::toModel)
+                .switchIfEmpty(Flux.error(new PatientWithOutProceduresException()))
                 .onErrorMap(throwable -> {
                     if (throwable instanceof PatientWithOutProceduresException) {
                         return throwable;

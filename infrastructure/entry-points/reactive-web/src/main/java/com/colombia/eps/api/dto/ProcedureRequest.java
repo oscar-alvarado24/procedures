@@ -21,12 +21,12 @@ public class ProcedureRequest {
     @NotNull(message = "name is required")
     private String name;
     @NotNull(message = "doctorId is required")
-    @Min(value = 1111111, message = "doctorId must be more than 6 digits")
+    @Min(value = 111111, message = "doctorId must be more than 6 digits")
     private int doctorId;
     @NotNull(message = "date is required")
     private LocalDateTime date;
-    @NotNull(message = "doctorId is required")
-    @Min(value = 1111111, message = "doctorId must be more than 6 digits")
+    @NotNull(message = "patientId is required")
+    @Min(value = 111111, message = "patientId must be more than 6 digits")
     private int patientId;
     private String observations;
     @NotNull(message = "status is required")

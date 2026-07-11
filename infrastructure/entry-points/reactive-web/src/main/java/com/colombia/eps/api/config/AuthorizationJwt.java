@@ -55,7 +55,7 @@ public class AuthorizationJwt implements WebFluxConfigurer {
 
                 .authorizeExchange(authorize -> authorize
                         .pathMatchers("/actuator/**").permitAll()
-                        .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll() // Permitir preflight requests
+                        .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .anyExchange().authenticated()
                 )
 

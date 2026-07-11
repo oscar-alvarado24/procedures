@@ -1,6 +1,6 @@
 spring:
   r2dbc:
-    url: r2dbc:postgresql://localhost:5432/eps-colombia
+    url: r2dbc:postgresql://localhost:5432/procedure
     username: postgres
     password: ${PASSWORD_DB}
     initialization-mode: always
@@ -13,7 +13,7 @@ adapters:
   r2dbc:
     host: localhost       # Dirección del servidor de PostgreSQL
     port: 5432            # Puerto de PostgreSQL (por defecto 5432)
-    database: eps-colombia       # Nombre de la base de datos
+    database: procedure       # Nombre de la base de datos
     schema: public        # Esquema de la base de datos (opcional, por defecto "public")
     username: postgres     # Usuario de la base de datos
     password: ${PASSWORD_DB}

@@ -3,8 +3,8 @@
 This microservice is designed to manage patient procedures, handling both those taken by and assigned to a patient.
 
 [![Java](https://img.shields.io/badge/Java-17-blue.svg)](https://www.java.com/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.1.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
-[![Spring WebFlux](https://img.shields.io/badge/Spring%20WebFlux-3.1.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.2-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Spring WebFlux](https://img.shields.io/badge/Spring%20WebFlux-6.2.2-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Docker](https://img.shields.io/badge/Docker-ready-blue.svg)](https://www.docker.com/)
 
 ## Table of Contents 📖
@@ -285,7 +285,6 @@ This project is not currently under any specified license. Please refer to the r
 © 2023 **Procedures API** | [View on GitHub](https://github.com/oscar-alvarado24/procedures) | [Fork Us](https://github.com/oscar-alvarado24/procedures/fork) | ⭐ Star Us
 
 **Author:** Oscar Alvarado
-**Contact:** [oscar.alvarado24@example.com](mailto:oscar.alvarado24@example.com)
 
 ---
 
